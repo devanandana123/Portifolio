@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Professional Portfolio</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configure Tailwind for custom colors and use Inter font -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-dark': '#111827', // Dark Grey background
+                        'accent': '#3b82f6',      // Blue accent color
+                        'accent-light': '#60a5fa',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Apply Inter font and smooth scrolling */
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+            background-color: #4f233e; /* Fallback for primary-dark */
+        }
+        /* Style for smooth navigation links */
+        .nav-link {
+            transition: color 0.2s;
+        }
+        .nav-link:hover {
+            color: #802a10; /* accent-light */
+        }
+        /* --- Styles for Welcome Screen and Message Box --- */
+        
+        /* Style for the temporary feedback message box (Bottom Right) */
+        .message-box {
+            position: fixed;
+            bottom: 1.5rem;
+            right: 1.5rem;
+            opacity: 0;
+            transition: opacity 0.5s, transform 0.5s;
+            transform: translateY(20px);
+            z-index: 1000;
+        }
+        .message-box.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Typing effect styles for "Welcome" (7 characters) */
+        .typing-text {
+            /* Set final width based on number of characters (7ch for "Welcome") */
+            width: 7ch; 
+            overflow: hidden; /* Ensures text only appears as width increases */
+            white-space: nowrap; /* Keeps all text on one line */
+            border-right: 0.15em solid #ccd5dd; /* Simulated blinking cursor */
+            
+            /* Apply animations: typing first, then blinking 4 times */
+            animation: 
+                typing 1.5s steps(7, end) forwards, /* 1.5s typing, 7 steps for 7 letters */
+                blink 0.75s step-end infinite; /* Blink indefinitely */
+        }
+
+        /* Keyframes for typing effect */
+        @keyframes typing {
+            from { width: 0 }
+        }
+
+        /* Keyframes for blinking cursor */
+        @keyframes blink {
+            from, to { border-color: transparent }
+            50% { border-color: #f3f0ef }
+        }
+    </style>
+    
+</head>
+<body class="bg-primary-dark text-gray-100 min-h-screen">
+
+    <!-- SPLASH SCREEN / PRELOADER (Visible for animation duration) -->
+    <div id="splashScreen" class="fixed inset-0 flex items-center justify-center z-[9999] bg-primary-dark transition-opacity duration-1000 opacity-100">
+        <!-- New class applied for typing animation -->
+        <h1 class="text-6xl font-extrabold text-accent-light typing-text">Welcome</h1>
+    </div>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- 1. HERO SECTION -->
+        <section id="hero" class="py-20 md:py-32 flex flex-col items-center text-center">
+    <div class="relative w-80 h-80 mb-6"> 
+        <img src="graduate.jpg"
+             onerror="this.onerror=null; this.src='https://placehold.co/256x256/1f2937/ffffff?text=Photo';"
+             alt="Professional portrait of Devanandana S"
+             class="rounded-full object-cover w-full h-full border-4 border-accent shadow-xl">
+    </div>
+    <h1 class="text-5xl md:text-7xl font-extrabold mb-4 tracking-tighter">
+        Hello, I'm <span class="text-accent-light">DEVANANDANA S</span>
+    </h1>
+    <p class="text-xl md:text-2xl text-gray-400 mb-8 max-w-3xl">
+        An aspiring Software Developer focused on leveraging Python, AI, and Blockchain to engineer the next generation of smart, scalable systems.
+    </p>
+    <a href="#contact" class="bg-accent hover:bg-accent-light text-white font-semibold py-3 px-8 rounded-full transition duration-300 transform hover:scale-105 shadow-lg">
+        Get In Touch
+    </a>
+</section>
+
+        <!-- Separator -->
+        <div class="w-full h-px bg-gray-800 my-10 md:my-16"></div>
+
+        <!-- 2. ABOUT ME SECTION -->
+        <section id="about" class="py-12 md:py-20">
+            <h2 class="text-4xl font-bold text-center mb-12 text-gray-50">About Me</h2>
+            <div class="max-w-4xl mx-auto space-y-6 text-lg text-gray-300">
+                <p>
+                    I am an aspiring Software Developer and a recent Master of Computer Applications graduate. My academic background has instilled a deep passion for cutting-edge technologies, specifically Artificial Intelligence (AI), Machine Learning (ML), and Blockchain development. I utilize clean, efficient Python code to build solutions that are technologically advanced and scalable.
+                </p>
+                <p>
+                    During my academic tenure, I successfully completed two major capstone projects, which provided hands-on experience in the full development lifecycle. Beyond technical skills, I possess strong leadership qualities and am driven by the challenge of solving complex problems and finding innovative ways to apply technology. I thrive in environments where I can motivate myself and others toward achieving shared goals.
+                </p>
+                <p>
+                    I am actively seeking entry-level opportunities and collaborations where I can contribute my knowledge and enthusiasm for data science and distributed systems.
+                </p>
+            </div>
+        </section>
+
+        <!-- Separator -->
+        <div class="w-full h-px bg-gray-800 my-10 md:my-16"></div>
+
+        <!-- 3. SKILLS SECTION -->
+        <section id="skills" class="py-12 md:py-20">
+            <h2 class="text-4xl font-bold text-center mb-12 text-gray-50">Core Skills & Tech Stack</h2>
+            <div class="max-w-5xl mx-auto grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-5 xl:grid-cols-5 gap-4 sm:gap-6">
+
+                <!-- HTML (Code Icon) -->
+                <div class="flex flex-col items-center justify-center p-4 bg-gray-800/50 rounded-xl shadow-lg hover:shadow-accent/30 transition-shadow duration-300">
+                    <svg class="w-10 h-10 text-accent-light mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+                    <span class="text-lg font-medium text-gray-200">HTML</span>
+                </div>
+                
+                <!-- CSS (Code Icon) -->
+                <div class="flex flex-col items-center justify-center p-4 bg-gray-800/50 rounded-xl shadow-lg hover:shadow-accent/30 transition-shadow duration-300">
+                    <svg class="w-10 h-10 text-accent-light mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+                    <span class="text-lg font-medium text-gray-200">CSS</span>
+                </div>
+                
+                <!-- JavaScript (Code Icon) -->
+                <div class="flex flex-col items-center justify-center p-4 bg-gray-800/50 rounded-xl shadow-lg hover:shadow-accent/30 transition-shadow duration-300">
+                    <svg class="w-10 h-10 text-accent-light mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+                    <span class="text-lg font-medium text-gray-200">JavaScript</span>
+                </div>
+                
+                <!-- Python (Generic Shape Icon) -->
+                <div class="flex flex-col items-center justify-center p-4 bg-gray-800/50 rounded-xl shadow-lg hover:shadow-accent/30 transition-shadow duration-300">
+                    <svg class="w-10 h-10 text-accent-light mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.59 1M12 8V4m0 8v4m0 4h.01M4 16h.01"></path></svg>
+                    <span class="text-lg font-medium text-gray-200">Python</span>
+                </div>
+                
+                <!-- SQL (Database/Folder Icon) -->
+                <div class="flex flex-col items-center justify-center p-4 bg-gray-800/50 rounded-xl shadow-lg hover:shadow-accent/30 transition-shadow duration-300">
+                    <svg class="w-10 h-10 text-accent-light mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"></path></svg>
+                    <span class="text-lg font-medium text-gray-200">SQL</span>
+                </div>
+
+                <!-- MySQL (Database/Folder Icon) -->
+                <div class="flex flex-col items-center justify-center p-4 bg-gray-800/50 rounded-xl shadow-lg hover:shadow-accent/30 transition-shadow duration-300">
+                    <svg class="w-10 h-10 text-accent-light mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"></path></svg>
+                    <span class="text-lg font-medium text-gray-200">MySQL</span>
+                </div>
+                
+                <!-- AI/ML (Activity/Chart Icon) -->
+                <div class="flex flex-col items-center justify-center p-4 bg-gray-800/50 rounded-xl shadow-lg hover:shadow-accent/30 transition-shadow duration-300">
+                    <svg class="w-10 h-10 text-accent-light mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+                    <span class="text-lg font-medium text-gray-200">AI/ML</span>
+                </div>
+                
+                <!-- Data Science (Activity/Chart Icon) -->
+                <div class="flex flex-col items-center justify-center p-4 bg-gray-800/50 rounded-xl shadow-lg hover:shadow-accent/30 transition-shadow duration-300">
+                    <svg class="w-10 h-10 text-accent-light mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+                    <span class="text-lg font-medium text-gray-200">Data Science</span>
+                </div>
+                
+                <!-- Git (Code Icon) -->
+                <div class="flex flex-col items-center justify-center p-4 bg-gray-800/50 rounded-xl shadow-lg hover:shadow-accent/30 transition-shadow duration-300">
+                    <svg class="w-10 h-10 text-accent-light mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+                    <span class="text-lg font-medium text-gray-200">Git</span>
+                </div>
+                
+            </div>
+        </section>
+        <!-- Separator -->
+        <div class="w-full h-px bg-gray-800 my-10 md:my-16"></div>
+
+        <!-- 4. PROJECTS SECTION -->
+        <section id="projects" class="py-12 md:py-20">
+            <h2 class="text-4xl font-bold text-center mb-12 text-gray-50">Blockchain Powered Capstone Projects: Anti-Counterfeiting & Decentralized Supply Chain </h2>
+
+            <div class="flex justify-center mb-12">
+                <!-- Image tag for visual representation of the core technology -->
+                <img src="blockchain.jpg"
+                     onerror="this.onerror=null; this.src='https://placehold.co/600x150/1f2937/60a5fa?text=Blockchain+for+Cosmetics+and+Food+Supply+Chain';"
+                     alt="Illustration of interconnected blocks representing blockchain technology securing both cosmetics and agricultural supply chains."
+                     class="rounded-xl shadow-xl border border-gray-700">
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 lg:gap-12">
+
+                <!-- Project Card 1: Secure Cosmetics Authentication System (Updated) -->
+                <div class="bg-gray-800 rounded-xl overflow-hidden shadow-2xl transition-all duration-500 hover:shadow-accent-light/40 border border-gray-700 hover:border-accent-light">
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold text-accent-light mb-3">1. Fake Product Detection</h3>
+                        <p class="text-gray-400 mb-4">
+                            Built a blockchain-based system to fight counterfeit cosmetics. Products are registered on-chain, and customers can instantly verify authenticity through a secure QR code scan.
+                            </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="text-xs font-semibold px-3 py-1 bg-gray-700 text-gray-300 rounded-full">Blockchain</span>
+                            <span class="text-xs font-semibold px-3 py-1 bg-gray-700 text-gray-300 rounded-full">InterPlanetary File System (IPFS)</span>
+                            <span class="text-xs font-semibold px-3 py-1 bg-gray-700 text-gray-300 rounded-full">Anti-Counterfeit</span>
+                            <span class="text-xs font-semibold px-3 py-1 bg-gray-700 text-gray-300 rounded-full">Smart Contracts</span>
+                        </div>
+                        <a href="https://github.com/devanandana123/Fakeproduct-detection" target="_blank" class="text-accent hover:text-accent-light font-semibold inline-flex items-center">
+                            View on GitHub
+                            <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project Card 2: Agricultural Supply Chain Management (Updated) -->
+                <div class="bg-gray-800 rounded-xl overflow-hidden shadow-2xl transition-all duration-500 hover:shadow-accent-light/40 border border-gray-700 hover:border-accent-light">
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold text-accent-light mb-3">2.Supply Chain Management for Agriculture</h3>
+                        <p class="text-gray-400 mb-4">
+                            Developed a decentralized platform enabling direct sales from farmers to consumers. Ensures transparency and trust with blockchain-based traceability of produce and certification.
+                            </p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="text-xs font-semibold px-3 py-1 bg-gray-700 text-gray-300 rounded-full">Blockchain Traceability</span>
+                            <span class="text-xs font-semibold px-3 py-1 bg-gray-700 text-gray-300 rounded-full">Farm-to-Consumer (F2C)</span>
+                            <span class="text-xs font-semibold px-3 py-1 bg-gray-700 text-gray-300 rounded-full">Distributed Systems</span>
+                            
+                        </div>
+                        <a href="https://github.com/devanandana123/supplychain" target="_blank" class="text-accent hover:text-accent-light font-semibold inline-flex items-center">
+                            View on GitHub
+                            <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- Separator -->
+        <div class="w-full h-px bg-gray-800 my-10 md:my-16"></div>
+
+        <!-- 5. CONTACT SECTION -->
+        <section id="contact" class="py-12 md:py-20 text-center">
+            <h2 class="text-4xl font-bold mb-6 text-gray-50">Let's Build Something Together</h2>
+            <p class="text-xl text-gray-400 mb-10 max-w-2xl mx-auto">
+                Whether you have a project idea, a job opportunity, or just want to talk about tech, feel free to reach out. I'm always open to new connections!
+            </p>
+
+            <div class="space-y-4 max-w-md mx-auto">
+                <!-- Direct Email Link -->
+                <a href="mailto: devanandana1029@gmail.com" class="block bg-gray-800 hover:bg-gray-700 text-white font-medium py-3 px-6 rounded-lg transition duration-300 border border-gray-700">
+                    <span class="font-bold">Email:</span> devanandana1029@gmail.com
+                </a>
+                <!-- LinkedIn Link -->
+                <a href="https://linkedin.com/in/devanandana-s-718b82235" target="_blank" class="block bg-gray-800 hover:bg-gray-700 text-white font-medium py-3 px-6 rounded-lg transition duration-300 border border-gray-700">
+                    <span class="font-bold">LinkedIn:</span> devanandana-s-718b82235
+                </a>
+                <!-- GitHub Link -->
+                <a href="https://github.com/devanandana123" target="_blank" class="block bg-gray-800 hover:bg-gray-700 text-white font-medium py-3 px-6 rounded-lg transition duration-300 border border-gray-700">
+                    <span class="font-bold">GitHub:</span>Devanandana123
+                </a>
+            </div>
+
+            <!-- 
+                AJAX Contact Form using Formspree (or similar) to prevent page refresh on submission.
+                The action URL below is a placeholder and MUST be replaced with your real Formspree endpoint (e.g., 'https://formspree.io/f/yourid')
+            -->
+            <form id="contactForm" action="https://formspree.io/f/mpwydkog" method="POST" class="mt-12 space-y-4 max-w-lg mx-auto p-6 bg-gray-800 rounded-xl shadow-2xl border border-gray-700">
+                <input type="text" name="name" placeholder="Your Name" class="w-full p-3 rounded-lg bg-gray-900 border border-gray-700 focus:border-accent focus:outline-none text-gray-200" required>
+                <input type="email" name="_replyto" placeholder="Your Email" class="w-full p-3 rounded-lg bg-gray-900 border border-gray-700 focus:border-accent focus:outline-none text-gray-200" required>
+                <textarea name="message" placeholder="Your Message" rows="4" class="w-full p-3 rounded-lg bg-gray-900 border border-gray-700 focus:border-accent focus:outline-none text-gray-200" required></textarea>
+                <button type="submit" id="submitButton" class="w-full bg-accent hover:bg-accent-light text-white font-semibold py-3 rounded-lg transition duration-300 transform hover:scale-[1.01]">
+                    Send Message
+                </button>
+            </form>
+        </section>
+
+    </main>
+    <footer class="bg-gray-900 border-t border-gray-800 py-6 mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            
+            <div class="flex justify-center space-x-6 mb-4">
+                <a href="https://linkedin.com/in/devanandana-s-718b82235" target="_blank" class="text-gray-400 hover:text-accent transition duration-300" aria-label="LinkedIn Profile">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.761 0 5-2.239 5-5v-14c0-2.761-2.239-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.75s.784-1.75 1.75-1.75 1.75.79 1.75 1.75-.783 1.75-1.75 1.75zm13.5 12.268h-3v-5.604c0-3.368-4-3.574-4 0v5.604h-3v-11h3v1.765c1.397-2.738 7-2.526 7 2.454v6.781z"/></svg>
+                </a>
+
+                <a href="https://github.com/devanandana123" target="_blank" class="text-gray-400 hover:text-accent transition duration-300" aria-label="GitHub Profile">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.6.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.08-.737.08-.722.08-.722 1.2.085 1.838 1.238 1.838 1.238 1.066 1.835 2.793 1.305 3.476.998.107-.775.419-1.305.762-1.605-2.665-.304-5.467-1.334-5.467-5.931 0-1.31.468-2.383 1.236-3.22-.124-.303-.538-1.524.118-3.176 0 0 1.008-.323 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.019.005 2.046.138 3.003.404 2.292-1.553 3.3-1.23 3.3-1.23.655 1.652.241 2.873.118 3.176.77.837 1.235 1.91 1.235 3.22 0 4.609-2.807 5.624-5.474 5.92-.43.371-.818 1.042-.818 2.106v3.31c0 .319.19.694.809.576c4.767-1.588 8.2-6.086 8.2-11.386 0-6.627-5.372-12-12-12z"/></svg>
+                </a>
+                <a href="https://accountscenter.instagram.com/profiles/" target="_blank" class="text-gray-400 hover:text-accent transition duration-300" aria-label="Instagram Profile">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.773 1.67 4.92 4.92.058 1.266.07 1.646.07 4.85s-.012 3.584-.07 4.85c-.148 3.252-1.67 4.773-4.92 4.92-.15.058-.53.07-4.85.07s-3.584-.012-4.85-.07c-3.252-.148-4.773-1.67-4.92-4.92-.058-1.266-.07-1.646-.07-4.85s.012-3.584.07-4.85c.148-3.252 1.67-4.773 4.92-4.92.15-.058.53-.07 4.85-.07zm0-2.163c-4.974 0-5.405.021-6.839.088-4.486.204-7.014 2.732-7.218 7.218-.067 1.434-.088 1.865-.088 6.839 0 4.974.021 5.405.088 6.839.204 4.486 2.732 7.014 7.218 7.218 1.434.067 1.865.088 6.839.088 4.974 0 5.405-.021 6.839-.088 4.486-.204 7.014-2.732 7.218-7.218.067-1.434.088-1.865.088-6.839 0-4.974-.021-5.405-.088-6.839-.204-4.486-2.732-7.014-7.218-7.218-1.434-.067-1.865-.088-6.839-.088zm0 5.838c-3.41 0-6.162 2.752-6.162 6.162s2.752 6.162 6.162 6.162 6.162-2.752 6.162-6.162-2.752-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.791-4-4s1.791-4 4-4 4 1.791 4 4-1.791 4-4 4zm6.406-11.845c-.796 0-1.442.646-1.442 1.442s.646 1.442 1.442 1.442 1.442-.646 1.442-1.442-.646-1.442-1.442-1.442z"/>
+                    </svg>
+                </a>
+            </div>
+
+            <p class="text-lg font-bold text-gray-50">
+                @ <span id="currentYear"></span> Devanandana
+            </p>
+            <p class="text-xs text-gray-700 mt-1">
+                Built with Tailwind CSS.
+            </p>
+        </div>
+    </footer>
+
+
+    <!-- Message Box for feedback after submission -->
+    <div id="messageBox" class="message-box bg-green-500 text-white p-4 rounded-lg shadow-2xl">
+        Message sent successfully!
+    </div>
+
+    <!-- JavaScript for splash screen, form submission, and smooth scrolling -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.getElementById('contactForm');
+            const messageBox = document.getElementById('messageBox');
+            const submitButton = document.getElementById('submitButton');
+            const splashScreen = document.getElementById('splashScreen');
+
+            // --- 1. WELCOME SCREEN LOGIC (Fades out after animation) ---
+            // Wait 4.5 seconds for the typing animation to play before fading
+            setTimeout(() => {
+                if (splashScreen) {
+                    splashScreen.style.opacity = '0';
+                    setTimeout(() => {
+                        splashScreen.style.display = 'none';
+                    }, 1000); 
+                }
+            }, 4500);
+
+            // --- 2. AJAX FORM SUBMISSION LOGIC (LIVE REQUEST RE-ACTIVATED) ---
+            form.addEventListener('submit', async function (e) {
+                e.preventDefault();
+                
+                // Show loading state
+                submitButton.textContent = 'Sending...';
+                submitButton.disabled = true;
+
+                const data = new FormData(form);
+                
+                try {
+                    // This now attempts to send the data to the Formspree URL in the action attribute
+                    const response = await fetch(form.action, {
+                        method: form.method,
+                        body: data,
+                        headers: {
+                            'Accept': 'application/json'
+                        }
+                    });
+
+                    if (response.ok) {
+                        // Success Feedback
+                        showMessage('Message sent successfully!', 'bg-green-500');
+                        form.reset(); // Clear the form fields
+                    } else {
+                        // Error Feedback (e.g., Formspree ID unverified/not found)
+                        showMessage('Oops! There was an issue sending your message. Check the Formspree URL.', 'bg-red-500');
+                    }
+                } catch (error) {
+                    console.error('Submission error:', error);
+                    showMessage('Network error. Please try again later.', 'bg-red-500');
+                }
+                
+                // Reset button state
+                submitButton.textContent = 'Send Message';
+                submitButton.disabled = false;
+            });
+
+            // Function to display the feedback message
+            function showMessage(text, bgColor) {
+                messageBox.textContent = text;
+                messageBox.className = `message-box show ${bgColor} text-white p-4 rounded-lg shadow-2xl`;
+                
+                // Hide after 4 seconds
+                setTimeout(() => {
+                    messageBox.className = 'message-box bg-green-500 text-white p-4 rounded-lg shadow-2xl';
+                }, 4000);
+            }
+
+            // 3. Smooth scroll for internal links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+            // ... (inside the DOMContentLoaded listener, at the end of the script)
+
+        // 4. Set current year in the footer
+        const currentYearSpan = document.getElementById('currentYear');
+        if (currentYearSpan) {
+            // This will automatically put "2025" (or whatever the current year is) in the footer
+            currentYearSpan.textContent = new Date().getFullYear();
+        }
+
+    });
+</script>
+       
+</body>
+</html>
